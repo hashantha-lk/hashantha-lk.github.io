@@ -505,11 +505,7 @@ section {
   width: 1.1em;
 }
 
-.detail-item--available {
-  color: var(--form-success);
-}
-
-.detail-item--available i {
+.detail-item--available span {
   color: var(--form-success);
 }
 
