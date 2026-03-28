@@ -1,8 +1,57 @@
 /* ============================================================
    script.js – Portfolio interactivity
+   Order: (0) theme from storage → (1) theme toggle UI → (2) navbar → …
+   Load once: <script src="script.js" defer></script> in <head>
    ============================================================ */
 
-/* ── Navbar: add 'scrolled' class & active link highlighting ── */
+var THEME_STORAGE_KEY = 'theme';
+
+/* ── (0) Apply saved / system theme before other UI (pairs with CSS [data-theme]) ── */
+(function initThemeFromStorage() {
+  try {
+    var s = localStorage.getItem(THEME_STORAGE_KEY);
+    var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    var t = s === 'light' || s === 'dark' ? s : prefersLight ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+
+/* ── (1) Dark / light theme toggle button ── */
+(function initThemeToggle() {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var icon = btn && btn.querySelector('.theme-toggle-icon');
+  if (!btn || !icon) return;
+
+  function getTheme() {
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function applyUi(theme) {
+    var isDark = theme === 'dark';
+    icon.className = 'fas theme-toggle-icon ' + (isDark ? 'fa-sun' : 'fa-moon');
+    btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  function setTheme(theme) {
+    if (theme !== 'light' && theme !== 'dark') return;
+    root.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (e) {}
+    applyUi(theme);
+  }
+
+  btn.addEventListener('click', function () {
+    setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+  });
+
+  applyUi(getTheme());
+})();
+
+/* ── (2) Navbar: add 'scrolled' class & active link highlighting ── */
 (function initNavbar() {
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-links a');
@@ -40,10 +89,11 @@
   onScroll();
 })();
 
-/* ── Mobile nav toggle ── */
+/* ── (3) Mobile nav toggle ── */
 (function initMobileNav() {
   const toggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
+  if (!toggle || !navLinks) return;
 
   toggle.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('open');
@@ -61,7 +111,7 @@
   });
 })();
 
-/* ── Typed-role animation ── */
+/* ── (4) Typed-role animation ── */
 (function initTypedRole() {
   const el = document.getElementById('typed-role');
   if (!el) return;
@@ -107,7 +157,7 @@
   setTimeout(type, 600);
 })();
 
-/* ── Skill bars: animate when in view ── */
+/* ── (5) Skill bars: animate when in view ── */
 (function initSkillBars() {
   const fills = document.querySelectorAll('.skill-fill');
   if (!fills.length) return;
@@ -128,7 +178,7 @@
   fills.forEach((fill) => observer.observe(fill));
 })();
 
-/* ── Scroll-reveal for sections ── */
+/* ── (6) Scroll-reveal for sections ── */
 (function initScrollReveal() {
   const revealTargets = document.querySelectorAll(
     '.about-grid, .skills-grid, .projects-grid, .contact-grid, .skill-category, .project-card, .fun-card, .experience-item'
@@ -151,7 +201,7 @@
   revealTargets.forEach((el) => observer.observe(el));
 })();
 
-/* ── Contact form (client-side only demo) ── */
+/* ── (7) Contact form (client-side only demo) ── */
 (function initContactForm() {
   const form = document.getElementById('contactForm');
   const notice = document.getElementById('formNotice');
@@ -197,7 +247,7 @@
   }
 })();
 
-/* ── Footer year ── */
+/* ── (8) Footer year ── */
 (function setYear() {
   const el = document.getElementById('year');
   if (el) el.textContent = new Date().getFullYear();

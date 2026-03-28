@@ -14,11 +14,23 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   />
+  <!-- All JS in script.js (theme + interactions). defer: run after HTML parse, in order. -->
+  <script src="script.js" defer></script>
 </head>
 <body>
   <nav id="navbar" aria-label="Primary">
     <div class="nav-container">
       <a href="#hero" class="nav-logo">Supun Perera</a>
+      <!-- 2) Theme toggle (sun = dark mode active → switch to light; moon = light mode → switch to dark) -->
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Switch to light theme"
+        title="Toggle light / dark theme"
+      >
+        <i class="fas fa-sun theme-toggle-icon" aria-hidden="true"></i>
+      </button>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -341,7 +353,5 @@
       <p>&copy; <span id="year"></span> Supun Perera. All rights reserved.</p>
     </div>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

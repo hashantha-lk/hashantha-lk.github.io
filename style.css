@@ -1,4 +1,5 @@
-/* Toukoum-inspired: minimal dark, large type, calm accent */
+/* Toukoum-inspired: minimal dark, large type, calm accent
+   Theme: default = dark (:root). Light = html[data-theme='light'] overrides. */
 :root {
   --clr-bg: #09090b;
   --clr-elevated: #121215;
@@ -9,12 +10,49 @@
   --clr-text: #fafafa;
   --clr-muted: #a1a1aa;
   --clr-muted-deep: #71717a;
+  --nav-scrolled-bg: rgba(9, 9, 11, 0.85);
+  --hero-bg: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(167, 139, 250, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(113, 113, 122, 0.08), transparent),
+    var(--clr-bg);
+  --memoji-inner-bg: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+  --memoji-inset: rgba(255, 255, 255, 0.06);
+  --avatar-gradient: linear-gradient(135deg, #6366f1 0%, var(--clr-accent) 100%);
+  --skill-fill-start: #8b5cf6;
+  --card-hover-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  --mobile-nav-bg: rgba(9, 9, 11, 0.97);
+  --form-success: #4ade80;
+  --form-error: #fb7185;
   --radius: 1rem;
   --radius-pill: 999px;
   --transition: 0.25s ease;
   --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.45);
   --max-width: 1120px;
   --nav-height: 72px;
+}
+
+html[data-theme='light'] {
+  --clr-bg: #fafafa;
+  --clr-elevated: #ffffff;
+  --clr-surface: #f4f4f5;
+  --clr-border: #e4e4e7;
+  --clr-accent: #7c3aed;
+  --clr-accent-soft: rgba(124, 58, 237, 0.12);
+  --clr-text: #18181b;
+  --clr-muted: #52525b;
+  --clr-muted-deep: #71717a;
+  --nav-scrolled-bg: rgba(250, 250, 250, 0.88);
+  --hero-bg: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 58, 237, 0.1), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(113, 113, 122, 0.06), transparent),
+    var(--clr-bg);
+  --memoji-inner-bg: linear-gradient(180deg, #e4e4e7 0%, #f4f4f5 100%);
+  --memoji-inset: rgba(0, 0, 0, 0.05);
+  --avatar-gradient: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+  --skill-fill-start: #7c3aed;
+  --card-hover-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  --mobile-nav-bg: rgba(250, 250, 250, 0.98);
+  --form-success: #16a34a;
+  --form-error: #e11d48;
+  --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.08);
 }
 
 *,
@@ -26,8 +64,13 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-height);
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
 }
 
 body {
@@ -37,6 +80,7 @@ body {
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition), color var(--transition);
 }
 
 a {
@@ -134,7 +178,7 @@ section {
   padding-block: 5.5rem;
 }
 
-/* Nav */
+/* Nav (+ theme toggle button) */
 #navbar {
   position: fixed;
   top: 0;
@@ -147,22 +191,25 @@ section {
 }
 
 #navbar.scrolled {
-  background: rgba(9, 9, 11, 0.85);
+  background: var(--nav-scrolled-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 1px 0 var(--clr-border);
 }
 
 .nav-container {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 0.65rem;
   height: 100%;
   width: min(var(--max-width), 92%);
   margin-inline: auto;
 }
 
 .nav-logo {
+  margin-right: auto;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--clr-text);
@@ -171,6 +218,38 @@ section {
 
 .nav-logo:hover {
   color: var(--clr-accent);
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-pill);
+  background: var(--clr-elevated);
+  color: var(--clr-text);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition),
+    transform var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--clr-surface);
+  border-color: var(--clr-muted-deep);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .nav-links {
@@ -239,10 +318,7 @@ section {
   justify-content: center;
   padding: calc(var(--nav-height) + 2rem) 1.5rem 4rem;
   position: relative;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(167, 139, 250, 0.12), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(113, 113, 122, 0.08), transparent),
-    var(--clr-bg);
+  background: var(--hero-bg);
 }
 
 .hero-inner {
@@ -361,11 +437,11 @@ section {
   width: 72%;
   height: 72%;
   border-radius: 1.5rem;
-  background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+  background: var(--memoji-inner-bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 var(--memoji-inset);
 }
 
 .hero-memoji-emoji {
@@ -407,7 +483,7 @@ section {
   max-width: 240px;
   aspect-ratio: 1;
   border-radius: 1.75rem;
-  background: linear-gradient(135deg, #6366f1 0%, var(--clr-accent) 100%);
+  background: var(--avatar-gradient);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -467,7 +543,7 @@ section {
 
 .experience-item:hover {
   border-color: var(--clr-muted-deep);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .experience-item-header {
@@ -590,7 +666,7 @@ section {
 
 .skill-fill {
   height: 100%;
-  background: linear-gradient(90deg, #8b5cf6, var(--clr-accent));
+  background: linear-gradient(90deg, var(--skill-fill-start), var(--clr-accent));
   border-radius: var(--radius-pill);
   width: 0;
   transition: width 1.2s ease;
@@ -621,7 +697,7 @@ section {
 .project-card:hover {
   transform: translateY(-4px);
   border-color: var(--clr-muted-deep);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .project-icon {
@@ -824,10 +900,10 @@ section {
 }
 
 .form-notice.success {
-  color: #4ade80;
+  color: var(--form-success);
 }
 .form-notice.error {
-  color: #fb7185;
+  color: var(--form-error);
 }
 
 footer {
@@ -909,7 +985,7 @@ footer {
     align-items: stretch;
     gap: 0;
     padding: 0.5rem;
-    background: rgba(9, 9, 11, 0.97);
+    background: var(--mobile-nav-bg);
     border: none;
     border-bottom: 1px solid var(--clr-border);
     border-radius: 0;
