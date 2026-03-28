@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hashantha | Personal Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">Hashantha</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-greeting">Hi, I'm</p>
+      <h1 class="hero-name">Hashantha</h1>
+      <p class="hero-role">
+        <span id="typed-role"></span><span class="cursor">|</span>
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-social">
+        <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:hello@hashantha.dev" aria-label="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-image">
+          <div class="avatar-placeholder">
+            <i class="fas fa-user"></i>
+          </div>
+        </div>
+        <div class="about-text">
+          <p>
+            I'm a passionate software developer with a love for building elegant,
+            user-friendly web applications. I enjoy turning complex problems into
+            simple, beautiful, and intuitive solutions.
+          </p>
+          <p>
+            When I'm not coding, you'll find me exploring new technologies,
+            contributing to open-source projects, or enjoying a good book.
+          </p>
+          <div class="about-details">
+            <div class="detail-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Sri Lanka</span>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-briefcase"></i>
+              <span>Open to opportunities</span>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-graduation-cap"></i>
+              <span>Computer Science</span>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3><i class="fas fa-code"></i> Frontend</h3>
+          <ul>
+            <li><span class="skill-name">HTML / CSS</span><div class="skill-bar"><div class="skill-fill" data-level="90"></div></div></li>
+            <li><span class="skill-name">JavaScript</span><div class="skill-bar"><div class="skill-fill" data-level="85"></div></div></li>
+            <li><span class="skill-name">React</span><div class="skill-bar"><div class="skill-fill" data-level="80"></div></div></li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-server"></i> Backend</h3>
+          <ul>
+            <li><span class="skill-name">Node.js</span><div class="skill-bar"><div class="skill-fill" data-level="78"></div></div></li>
+            <li><span class="skill-name">Python</span><div class="skill-bar"><div class="skill-fill" data-level="75"></div></div></li>
+            <li><span class="skill-name">SQL</span><div class="skill-bar"><div class="skill-fill" data-level="70"></div></div></li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-tools"></i> Tools</h3>
+          <ul>
+            <li><span class="skill-name">Git / GitHub</span><div class="skill-bar"><div class="skill-fill" data-level="88"></div></div></li>
+            <li><span class="skill-name">Docker</span><div class="skill-bar"><div class="skill-fill" data-level="65"></div></div></li>
+            <li><span class="skill-name">VS Code</span><div class="skill-bar"><div class="skill-fill" data-level="95"></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-globe"></i></div>
+          <h3>Portfolio Website</h3>
+          <p>A responsive personal portfolio website built with HTML, CSS, and JavaScript to showcase my projects and skills.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/hashantha-lk/hashantha-lk.github.io" target="_blank" rel="noopener">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <a href="#" target="_blank" rel="noopener">
+              <i class="fas fa-external-link-alt"></i> Live
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+          <h3>E-Commerce App</h3>
+          <p>A full-stack e-commerce application with product listings, cart management, and secure checkout functionality.</p>
+          <div class="project-tags">
+            <span>React</span><span>Node.js</span><span>MongoDB</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <a href="#" target="_blank" rel="noopener">
+              <i class="fas fa-external-link-alt"></i> Live
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-chart-bar"></i></div>
+          <h3>Data Dashboard</h3>
+          <p>An interactive analytics dashboard that visualises real-time data with dynamic charts and filter controls.</p>
+          <div class="project-tags">
+            <span>Python</span><span>Django</span><span>Chart.js</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <a href="#" target="_blank" rel="noopener">
+              <i class="fas fa-external-link-alt"></i> Live
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">
+        Have a project in mind or just want to say hello? Feel free to reach out!
+      </p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:hello@hashantha.dev">hello@hashantha.dev</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-github"></i>
+            <div>
+              <h4>GitHub</h4>
+              <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener">github.com/hashantha-lk</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-linkedin"></i>
+            <div>
+              <h4>LinkedIn</h4>
+              <a href="https://linkedin.com" target="_blank" rel="noopener">Connect with me</a>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Your message…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+          <p class="form-notice" id="formNotice"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Hashantha. Built with <i class="fas fa-heart"></i> and lots of ☕</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
