@@ -16,18 +16,21 @@
       navbar.classList.remove('scrolled');
     }
 
-    // Active link
+    // Active link (skip hero — no matching nav item)
     let current = '';
     sections.forEach((section) => {
-      const sectionTop = section.offsetTop - 80;
+      const sectionTop = section.offsetTop - 96;
       if (window.scrollY >= sectionTop) {
         current = section.getAttribute('id');
       }
     });
+    if (current === 'hero') {
+      current = '';
+    }
 
     navLinks.forEach((link) => {
       link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
+      if (current && link.getAttribute('href') === `#${current}`) {
         link.classList.add('active');
       }
     });
@@ -65,7 +68,7 @@
 
   const roles = [
     'Software Developer',
-    'Web Designer',
+    'Full-Stack Developer',
     'Open Source Enthusiast',
     'Problem Solver',
   ];
@@ -130,7 +133,7 @@
 /* ── Scroll-reveal for sections ── */
 (function initScrollReveal() {
   const revealTargets = document.querySelectorAll(
-    '.about-grid, .skills-grid, .projects-grid, .contact-grid, .skill-category, .project-card'
+    '.about-grid, .skills-grid, .projects-grid, .contact-grid, .skill-category, .project-card, .fun-card'
   );
 
   revealTargets.forEach((el) => el.classList.add('reveal'));

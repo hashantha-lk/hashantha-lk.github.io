@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SupunPerera | Portfolio</title>
+  <title>Supun Perera | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link
     rel="stylesheet"
@@ -13,55 +16,65 @@
   />
 </head>
 <body>
-  <!-- Navigation -->
-  <nav id="navbar">
+  <nav id="navbar" aria-label="Primary">
     <div class="nav-container">
       <a href="#hero" class="nav-logo">Supun Perera</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
+        <li><a href="#me">Me</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#fun">Fun</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section id="hero">
-    <div class="hero-content">
-      <p class="hero-greeting">Hi, I'm</p>
-      <h1 class="hero-name">Supun</h1>
-      <p class="hero-role">
-        <span id="typed-role"></span><span class="cursor">|</span>
-      </p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  <section id="hero" aria-label="Introduction">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-greeting">Hey, I'm Supun <span class="hero-wave" aria-hidden="true">👋</span></p>
+        <h1 class="hero-title" id="hero-role-line">
+          <span id="typed-role"></span><span class="cursor" aria-hidden="true">|</span>
+        </h1>
+        <p class="hero-lede">
+          I build thoughtful web experiences and enjoy turning complex ideas into simple interfaces.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="#contact" class="btn btn-ghost">Say hi</a>
+        </div>
+        <div class="hero-social">
+          <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="mailto:hello@hashantha.dev" aria-label="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
       </div>
-      <div class="hero-social">
-        <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener" aria-label="GitHub">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="mailto:hello@hashantha.dev" aria-label="Email">
-          <i class="fas fa-envelope"></i>
-        </a>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-visual-frame">
+          <div class="hero-memoji">
+            <span class="hero-memoji-emoji">👨‍💻</span>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="hero-scroll-indicator">
-      <span></span>
+    <div class="hero-scroll-hint">
+      <span class="hero-scroll-line"></span>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about">
+  <section id="me">
     <div class="container">
-      <h2 class="section-title">About Me</h2>
+      <h2 class="section-label">Me</h2>
+      <p class="section-kicker">A bit about who I am</p>
       <div class="about-grid">
         <div class="about-image">
           <div class="avatar-placeholder">
@@ -92,16 +105,77 @@
               <span>Computer Science</span>
             </div>
           </div>
-          <a href="#contact" class="btn btn-primary">Contact Me</a>
+          <a href="#contact" class="btn btn-primary">Contact me</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Skills -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-label">Projects</h2>
+      <p class="section-kicker">Things I've shipped</p>
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <div class="project-icon"><i class="fas fa-globe"></i></div>
+          <h3>Portfolio Website</h3>
+          <p>A responsive personal portfolio website built with HTML, CSS, and JavaScript to showcase my projects and skills.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/hashantha-lk/hashantha-lk.github.io" target="_blank" rel="noopener">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <a href="#" target="_blank" rel="noopener">
+              <i class="fas fa-external-link-alt"></i> Live
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+          <h3>E-Commerce App</h3>
+          <p>A full-stack e-commerce application with product listings, cart management, and secure checkout functionality.</p>
+          <div class="project-tags">
+            <span>React</span><span>Node.js</span><span>MongoDB</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <a href="#" target="_blank" rel="noopener">
+              <i class="fas fa-external-link-alt"></i> Live
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon"><i class="fas fa-chart-bar"></i></div>
+          <h3>Data Dashboard</h3>
+          <p>An interactive analytics dashboard that visualises real-time data with dynamic charts and filter controls.</p>
+          <div class="project-tags">
+            <span>Python</span><span>Django</span><span>Chart.js</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <a href="#" target="_blank" rel="noopener">
+              <i class="fas fa-external-link-alt"></i> Live
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
   <section id="skills">
     <div class="container">
-      <h2 class="section-title">Skills</h2>
+      <h2 class="section-label">Skills</h2>
+      <p class="section-kicker">Tools I use every day</p>
       <div class="skills-grid">
         <div class="skill-category">
           <h3><i class="fas fa-code"></i> Frontend</h3>
@@ -131,74 +205,34 @@
     </div>
   </section>
 
-  <!-- Projects -->
-  <section id="projects">
+  <section id="fun">
     <div class="container">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid">
-
-        <div class="project-card">
-          <div class="project-icon"><i class="fas fa-globe"></i></div>
-          <h3>Portfolio Website</h3>
-          <p>A responsive personal portfolio website built with HTML, CSS, and JavaScript to showcase my projects and skills.</p>
-          <div class="project-tags">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/hashantha-lk/hashantha-lk.github.io" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i> Code
-            </a>
-            <a href="#" target="_blank" rel="noopener">
-              <i class="fas fa-external-link-alt"></i> Live
-            </a>
-          </div>
+      <h2 class="section-label">Fun</h2>
+      <p class="section-kicker">Beyond the keyboard</p>
+      <div class="fun-grid">
+        <div class="fun-card">
+          <span class="fun-icon" aria-hidden="true">📚</span>
+          <h3>Reading</h3>
+          <p>Tech essays, fiction, and anything that sharpens how I think.</p>
         </div>
-
-        <div class="project-card">
-          <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
-          <h3>E-Commerce App</h3>
-          <p>A full-stack e-commerce application with product listings, cart management, and secure checkout functionality.</p>
-          <div class="project-tags">
-            <span>React</span><span>Node.js</span><span>MongoDB</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i> Code
-            </a>
-            <a href="#" target="_blank" rel="noopener">
-              <i class="fas fa-external-link-alt"></i> Live
-            </a>
-          </div>
+        <div class="fun-card">
+          <span class="fun-icon" aria-hidden="true">☕</span>
+          <h3>Coffee &amp; walks</h3>
+          <p>Good brews and long walks help me reset between deep work sessions.</p>
         </div>
-
-        <div class="project-card">
-          <div class="project-icon"><i class="fas fa-chart-bar"></i></div>
-          <h3>Data Dashboard</h3>
-          <p>An interactive analytics dashboard that visualises real-time data with dynamic charts and filter controls.</p>
-          <div class="project-tags">
-            <span>Python</span><span>Django</span><span>Chart.js</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/hashantha-lk" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i> Code
-            </a>
-            <a href="#" target="_blank" rel="noopener">
-              <i class="fas fa-external-link-alt"></i> Live
-            </a>
-          </div>
+        <div class="fun-card">
+          <span class="fun-icon" aria-hidden="true">🎵</span>
+          <h3>Music</h3>
+          <p>Lo-fi and soundtracks while coding; live gigs when I can.</p>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
   <section id="contact">
     <div class="container">
-      <h2 class="section-title">Get In Touch</h2>
-      <p class="section-subtitle">
-        Have a project in mind or just want to say hello? Feel free to reach out!
-      </p>
+      <h2 class="section-label">Contact</h2>
+      <p class="section-kicker">Let's build something together</p>
       <div class="contact-grid">
         <div class="contact-info">
           <div class="contact-item">
@@ -226,18 +260,18 @@
         <form class="contact-form" id="contactForm" novalidate>
           <div class="form-group">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
+            <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
           </div>
           <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" />
           </div>
           <div class="form-group">
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="5" placeholder="Your message…" required></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-full">
-            <i class="fas fa-paper-plane"></i> Send Message
+            <i class="fas fa-paper-plane"></i> Send message
           </button>
           <p class="form-notice" id="formNotice"></p>
         </form>
@@ -245,10 +279,9 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="container">
-      <p>&copy; <span id="year"></span> supun perera. Built with <i class="fas fa-heart"></i> and lots of ☕</p>
+      <p>&copy; <span id="year"></span> Supun Perera. Built with care.</p>
     </div>
   </footer>
 
