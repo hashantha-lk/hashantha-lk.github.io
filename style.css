@@ -505,6 +505,14 @@ section {
   width: 1.1em;
 }
 
+.detail-item--available {
+  color: var(--form-success);
+}
+
+.detail-item--available i {
+  color: var(--form-success);
+}
+
 /* Experience */
 #experience {
   background: var(--clr-bg);
