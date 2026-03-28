@@ -67,10 +67,8 @@
   if (!el) return;
 
   const roles = [
-    'Software Developer',
-    'Full-Stack Developer',
-    'Open Source Enthusiast',
-    'Problem Solver',
+    'Software Engineer',
+    'Machine Lerning & AI Engineer',
   ];
 
   let roleIndex = 0;
