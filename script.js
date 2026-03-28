@@ -131,7 +131,7 @@
 /* ── Scroll-reveal for sections ── */
 (function initScrollReveal() {
   const revealTargets = document.querySelectorAll(
-    '.about-grid, .skills-grid, .projects-grid, .contact-grid, .skill-category, .project-card, .fun-card'
+    '.about-grid, .skills-grid, .projects-grid, .contact-grid, .skill-category, .project-card, .fun-card, .experience-item'
   );
 
   revealTargets.forEach((el) => el.classList.add('reveal'));
