@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Supun Perera | Portfolio</title>
+  <!-- Tab/bookmark icon (shown next to the title in the browser; <title> is text-only) -->
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
@@ -20,7 +23,10 @@
 <body>
   <nav id="navbar" aria-label="Primary">
     <div class="nav-container">
-      <a href="#hero" class="nav-logo">Supun Perera</a>
+      <a href="#hero" class="nav-logo">
+        <img src="assets/favicon.png" alt="" class="nav-logo-icon" width="28" height="28" decoding="async" />
+        <span class="nav-logo-text">Supun Perera</span>
+      </a>
       <!-- 2) Theme toggle (sun = dark mode active → switch to light; moon = light mode → switch to dark) -->
       <button
         type="button"
