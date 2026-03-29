@@ -701,6 +701,27 @@ section {
   box-shadow: var(--card-hover-shadow);
 }
 
+.project-card--featured {
+  border-color: var(--clr-accent);
+}
+
+.project-metric {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--clr-accent);
+  line-height: 1.45;
+}
+
+.project-link-note {
+  font-size: 0.86rem;
+  color: var(--clr-muted-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  user-select: none;
+}
+
 .project-icon {
   width: 44px;
   height: 44px;
