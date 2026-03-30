@@ -118,7 +118,7 @@ var THEME_STORAGE_KEY = 'theme';
 
   const roles = [
     'Software Engineer',
-    'Machine Lerning & AI Engineer',
+    'Machine Learning & AI Engineer',
   ];
 
   let roleIndex = 0;
