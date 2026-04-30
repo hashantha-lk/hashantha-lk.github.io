@@ -937,6 +937,21 @@ footer {
   font-size: 0.875rem;
 }
 
+.footer-visits {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--clr-muted-deep);
+}
+
+.footer-visits i {
+  color: var(--clr-accent);
+  font-size: 0.875rem;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(24px);

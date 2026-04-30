@@ -252,3 +252,20 @@ var THEME_STORAGE_KEY = 'theme';
   const el = document.getElementById('year');
   if (el) el.textContent = new Date().getFullYear();
 })();
+
+/* ── (9) Page visit counter ── */
+(function initVisitCounter() {
+  const el = document.getElementById('visit-count');
+  if (!el) return;
+
+  fetch('https://api.counterapi.dev/v1/hashantha-lk-portfolio/pageviews/up')
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (data && typeof data.count === 'number') {
+        el.textContent = data.count.toLocaleString();
+      }
+    })
+    .catch(function () {
+      el.closest('.footer-visits') && (el.closest('.footer-visits').style.display = 'none');
+    });
+})();
