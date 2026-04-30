@@ -266,6 +266,7 @@ var THEME_STORAGE_KEY = 'theme';
       }
     })
     .catch(function () {
-      el.closest('.footer-visits') && (el.closest('.footer-visits').style.display = 'none');
+      var row = el.closest('.footer-visits');
+      if (row) row.style.display = 'none';
     });
 })();
